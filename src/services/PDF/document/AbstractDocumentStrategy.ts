@@ -59,8 +59,7 @@ export abstract class AbstractDocumentStrategy implements DocumentStrategyInterf
           {
             margin: FOOTER_QR_MARGIN,
             qr: link || this.envVars.defaultQrLink,
-            version: 9,
-            fit: 100,
+            fit: 55,
           },
         ],
       },
