@@ -1,3 +1,5 @@
+import isEmpty from "lodash/isEmpty";
+import isPlainObject from "lodash/isPlainObject";
 import { PDF_STYLES } from "@/config/pdf/pdfStyles";
 import type { SignerType } from "@/types/sign/SignerType";
 import type { EnvironmentType } from "@/types/pdf/EnvironmentType";
@@ -31,13 +33,14 @@ export class DocumentManager {
     link?: string,
     data?: Record<string, any>
   ): Promise<any> {
-    const content: Record<string, any>[] = await this.documentGenerator.create(
+    const rawContent: Record<string, any>[] = await this.documentGenerator.create(
       file,
       config,
       signers,
       dictionaries,
       data
     );
+    const content: Record<string, any>[] = rawContent.filter(node => !(isPlainObject(node) && isEmpty(node)));
     const header = this.documentGenerator.createHeader ? this.documentGenerator.createHeader() : undefined;
     const customFooter = moduleRegistry.footerMap.get(this.documentType as PdfTemplateTypes);
     const footer: Record<string, any>[] | ((currentPage: number) => Record<string, any>) =

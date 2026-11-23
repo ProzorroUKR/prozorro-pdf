@@ -112,8 +112,7 @@ export class Edr2DataMaker extends AbstractDocumentStrategy {
           {
             margin: FOOTER_QR_MARGIN,
             qr: link,
-            version: 9,
-            fit: 100,
+            fit: 55,
           },
         ],
       },
